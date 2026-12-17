@@ -1,0 +1,6 @@
+original/
+node_modules/
+.private/
+test-results/
+playwright-report/
+*.log
