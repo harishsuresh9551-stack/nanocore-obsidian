@@ -2,6 +2,8 @@
 
 NANOCORE is a browser-based educational NMOS laboratory designed for a live scientific demonstration. Explore how bias, gate length and oxide thickness affect square-law drain current and the WKB estimate of oxide-barrier transmission. Dimensions are exaggerated and material colours are illustrative.
 
+[Open the live NANOCORE lab](https://harishsuresh9551-stack.github.io/nanocore-obsidian/)
+
 ![Overview on a 1366 × 768 desktop](screenshots/desktop.png)
 
 [Mobile screenshot](screenshots/mobile.png) · [Presentation script](DEMO.md) · [Test record](TESTING.md)
