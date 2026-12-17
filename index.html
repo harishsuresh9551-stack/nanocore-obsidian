@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive research laboratory for exploring educational NMOS and WKB models.">
+<title>NANOCORE — Obsidian Edition</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./legacy.css">
+<link rel="stylesheet" href="./obsidian.css">
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to workspace</a>
+<header class="app-header">
+  <button id="sidebarToggle" class="square" aria-label="Toggle sidebar" aria-expanded="true" aria-controls="sidebar">☰</button>
+  <a class="brand" href="#" aria-label="NANOCORE overview"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><div>NANOCORE<small>Obsidian Edition</small></div></a>
+  <span class="header-divider"></span><span id="workspaceName">Overview</span>
+  <div class="header-actions">
+    <button id="present">▷ <span>Present</span></button><button id="full" class="square" title="Toggle fullscreen" aria-label="Toggle fullscreen"></button>
+    <button id="help" class="square" title="Help" aria-label="Help">?</button><button id="export">↧ <span>Export</span></button>
+  </div>
+</header>
+<div class="shell">
+  <div class="sidebar" id="sidebar">
+    <nav id="navigation" aria-label="Workspaces"></nav><nav id="nav" hidden></nav>
+    <details class="parameter-panel" open><summary>Device parameters</summary>
+      <div class="parameter-actions"><span>NMOS bias &amp; geometry</span><button id="reset">Reset</button></div>
+      <div class="settings" id="settings"><div><small>Geometry presets</small><div class="choices" id="presets"></div></div></div>
+    </details>
+  </div>
+  <main id="workspace" tabindex="-1">
+    <div class="workspace-top">
+      <div class="eyebrow" id="workspaceGroup">Research workspace</div>
+      <h1 id="heading">Overview</h1><p id="deck">Explore the live operating point of a nanoscale NMOS transistor.</p>
+    </div>
+    <div class="measure" aria-label="Live scientific measurements">
+      <div><small>Drain current · Iᴅ</small><strong id="amps"></strong><div id="meter" title="Fraction of maximum current at this geometry"></div></div>
+      <div><small>Operating region</small><strong id="region"></strong></div>
+      <div><small>Transistor state</small><strong id="state"></strong></div>
+      <div><small>WKB transmission</small><strong id="prob"></strong></div>
+    </div>
+    <div id="presentationBar" hidden></div>
+    <div id="workGrid" class="work-grid">
+      <div id="labPanel">
+        <div class="bar" id="bar"><div><span class="eyebrow" id="figureLabel">Device visualization</span><h2 id="title">NMOS cross-section</h2></div>
+          <div class="lab-actions right"><button id="demo">▷ Run demo</button><button id="gateToggle">Switch off</button><button id="detail" hidden></button><button id="pause"></button><button id="home" title="Reset view" aria-label="Reset view"></button></div>
+        </div>
+        <div class="view" id="stage"><canvas id="chip" aria-label="Interactive NMOS cutaway"></canvas><div id="tip" hidden></div><svg id="circuit" viewBox="0 0 900 460" hidden></svg><div id="numbers" hidden><div class="row"><span id="ref"></span><button class="right" id="pin">Pin values</button><button id="restore">Restore</button><button id="unpin">Clear</button></div><table><thead><tr><th>Quantity</th><th>Relation</th><th>Live</th><th>Pinned</th><th>Live / pinned</th></tr></thead><tbody id="results"></tbody></table><small>¹ Overdrive is clamped at zero. A dash indicates an undefined ratio or missing reference.</small></div><aside><section><div class="row">Transfer characteristic <span class="right mono" id="transfer"></span></div><div class="view"><canvas id="g0" aria-label="Drain current vs gate voltage"></canvas></div></section>
+<section><div class="row">Output characteristic <span class="right mono" id="output" style="color:#bb9bff"></span></div><div class="view"><canvas id="g1" aria-label="Drain current vs drain voltage"></canvas></div></section></aside></div>
+        <div class="toolbar" id="tools" hidden></div>
+        <div id="deviceTools"></div>
+        <div class="chapter"><b id="topic"></b><p id="lesson"></p></div>
+      </div>
+      <div id="inspector"></div>
+    </div>
+    <div id="workspacePanel" hidden></div>
+    <footer><span id="hint"></span><span class="right">Educational model · Square-law NMOS + WKB</span></footer>
+  </main>
+</div>
+<button id="backfilm" hidden>Films</button>
+<dialog id="helpDialog"><form method="dialog"><button class="right" aria-label="Close help">×</button></form><h2>Laboratory controls</h2><p>Drag to orbit. Shift-drag to pan. Scroll over empty space to zoom, or over a component to adjust its parameter. Select a device part to inspect it.</p><p>Use Tab to navigate and Enter to edit a numerical value. In presentation mode, use ← and → to change steps, Space to pause or resume, and Esc to exit.</p></dialog>
+<div id="film" hidden>
+<canvas id="cinema" aria-label="The MOSFET, two animated chapters"></canvas>
+<canvas id="notes" class="over"></canvas>
+<div class="fhead"><div class="brand">NANOCORE</div><div class="tabs"><button id="anatomy">01 &nbsp; Anatomy</button><button id="switching">02 &nbsp; Switching</button></div><button id="into">Interactive lab &nbsp; ↗</button></div>
+<div id="intro"><div class="folio">Inside the transistor</div><h3>MOSFET</h3><span>IEEE Nanotechnology Council</span></div>
+<p id="filmFallback" class="film-fallback" hidden>WebGL 2 is unavailable. The interactive lab remains available in Canvas.</p><div class="caption" id="cap"><div class="folio" id="folio"></div><h2 id="shot"></h2></div><div id="readout"></div>
+<div class="transport"><button id="runfilm" aria-label="Play or pause"></button><span id="ftime"></span><input id="seek" aria-label="Film position" type="range" min="0" max="56" step=".01" value="0"><button id="replay" aria-label="Replay chapter">↺</button><button id="fsfilm" aria-label="Fullscreen">⛶</button></div>
+</div>
+<script src="./model.js"></script>
+<script src="./legacy.js"></script>
+<script src="./film.js"></script>
+<script src="./obsidian.js"></script>
+<script src="./research.js"></script>
+<script src="./education.js"></script>
+</body></html>
