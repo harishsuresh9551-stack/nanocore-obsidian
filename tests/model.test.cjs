@@ -4,16 +4,17 @@ const path = require('node:path')
 const vm = require('node:vm')
 const test = require('node:test')
 const model = require('../model.js')
-const source = fs.readFileSync(path.join(__dirname, '../original/nanomosfet shi.html'), 'utf8')
+const originalPath = path.join(__dirname, '../original/nanomosfet shi.html')
+const source = fs.existsSync(originalPath) ? fs.readFileSync(originalPath, 'utf8') : null
 const extract = name => source.match(new RegExp('function '+name+'\\([^]*?\\n\\}'))[0]
-const original = vm.runInNewContext(`([G,D,L,T]) => {
+const original = source ? vm.runInNewContext(`([G,D,L,T]) => {
   const vt=.45
   ${extract('current')}
   ${extract('tunnel')}
   const P=tunnel(G,T)
   ${extract('sample')}
   return sample()
-}`)
+}`) : require('./original-reference.cjs')
 test('matches all original operating-point outputs across model boundaries and presets', () => {
   const geometries = [...model.presets, [10,.7], [120,4], [10,4], [120,.7]]
   let count = 0

@@ -1,0 +1,11 @@
+{
+  "name": "nanocore-obsidian",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node serve.cjs",
+    "test": "node --test tests/model.test.cjs",
+    "test:browser": "node tests/smoke.cjs"
+  },
+  "devDependencies": { "playwright": "1.65.1" }
+}
